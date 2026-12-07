@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Boardroom · Steward by FiscalAI</title>
+<meta name="description" content="Take your seat at the Boardroom table. Upload your completed FiscalAI forecast and receive a thorough brief from Steward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#0B0B0C;--carbon:#141416;--panel:#1A1A1D;--line:#2B2A27;--gold:#C9A84C;--gold2:#E9C766;--cream:#F2EBD9;--mute:#A79F8C}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24211A 0%,var(--ink) 55%) fixed;color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+a{color:var(--gold2)}
+.wrap{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.plate{font-family:Cinzel,serif;font-weight:700;letter-spacing:3px;font-size:19px;color:#141008;padding:9px 18px;border-radius:4px;
+background:linear-gradient(180deg,#FFF1BE 0%,#F2D46A 20%,#D9B451 45%,#B8913A 65%,#E9C766 100%);box-shadow:inset 0 0 0 2px #7E5E1C,inset 0 0 0 4px #F6DF92,0 0 24px rgba(233,199,102,.25)}
+.seal{font-family:Cinzel,serif;font-size:11px;letter-spacing:3px;color:var(--gold)}
+h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(28px,5vw,46px);letter-spacing:4px;margin:0 0 6px;color:var(--gold2);min-height:1.3em;text-shadow:0 0 28px rgba(233,199,102,.25)}
+.cursor{display:inline-block;width:.55ch;background:var(--gold2);margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-family:"Playfair Display",serif;font-style:italic;color:var(--mute);font-size:18px;margin:0 0 36px}
+.card{background:linear-gradient(180deg,var(--panel),var(--carbon));border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:10px;padding:28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
+.step{border:1px solid var(--line);border-radius:8px;padding:14px}
+.step b{display:block;font-family:Cinzel,serif;color:var(--gold2);font-size:13px;letter-spacing:2px}
+.step span{font-size:14px;color:#d8d0bd}
+label{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+input[type=text],textarea{width:100%;background:#0E0E10;border:1px solid #3a3730;border-radius:6px;color:var(--cream);padding:13px 14px;font:inherit;font-size:16px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.drop{border:1px dashed #5a5242;border-radius:8px;padding:22px;text-align:center;cursor:pointer;color:#d8d0bd}
+.drop.ok{border-style:solid;border-color:var(--gold);color:var(--gold2)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:#cfc7b4}
+.check input{margin-top:4px;accent-color:var(--gold)}
+button{margin-top:24px;width:100%;padding:15px;border:0;border-radius:6px;cursor:pointer;font-family:Cinzel,serif;font-weight:700;letter-spacing:3px;font-size:15px;color:#141008;
+background:linear-gradient(180deg,#F6DF92,#C9A84C 60%,#B8913A)}
+button:disabled{opacity:.45;cursor:default}
+.err{color:#F0A58C;font-size:14px;margin-top:14px;min-height:1em}
+.note{font-size:12.5px;color:var(--mute);margin-top:16px}
+#table{display:none}
+.brief{font-size:16.5px}
+.brief h2{font-family:Cinzel,serif;font-size:16px;letter-spacing:2px;color:var(--gold2);border-bottom:1px solid #3a3426;padding-bottom:6px;margin:28px 0 10px}
+.brief p{margin:0 0 12px}.brief ul,.brief ol{margin:0 0 12px;padding-left:22px}.brief li{margin:4px 0}
+.brief strong{color:#fff}
+.who{font-family:Cinzel,serif;letter-spacing:3px;color:var(--gold);font-size:12px;margin:26px 0 6px}
+.q{background:#0E0E10;border-left:2px solid var(--gold);padding:10px 14px;border-radius:4px;color:#e9e2cf;margin:22px 0 4px}
+.left{font-size:12px;letter-spacing:2px;color:var(--mute);text-transform:uppercase;margin-top:10px}
+.thinking{color:var(--mute);font-style:italic}
+footer{text-align:center;margin-top:54px;font-family:Cinzel,serif;letter-spacing:3px;color:var(--gold);font-size:12px}
+footer small{display:block;font-family:"DM Sans";letter-spacing:0;color:#6f6858;margin-top:10px;font-size:11.5px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.card{padding:20px}}
+#review{display:none;text-align:center}
+#review .label{font-family:Cinzel,serif;letter-spacing:3px;color:var(--gold);font-size:12px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:170px;margin:26px auto 10px;max-width:560px}
+.bar{flex:1;background:linear-gradient(180deg,#F6DF92,#B8913A);border-radius:3px 3px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1),opacity .4s;box-shadow:0 0 14px rgba(233,199,102,.25)}
+.bar.famine{background:linear-gradient(180deg,#7a6a45,#3d3524);box-shadow:none}
+.bar.scan{outline:1px solid var(--gold2);box-shadow:0 0 22px rgba(233,199,102,.7)}
+.wk{display:flex;justify-content:center;gap:8px;max-width:560px;margin:0 auto;font-size:10px;color:var(--mute)}.wk span{flex:1}
+.status{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:var(--cream);min-height:1.6em;margin:22px 0 8px;transition:opacity .4s}
+.notes{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.note2{border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:150px;opacity:0;transform:translateY(8px);transition:all .6s}
+.note2.on{opacity:1;transform:none}.note2 b{display:block;font-family:Cinzel,serif;color:var(--gold2);font-size:20px}.note2 span{font-size:11px;letter-spacing:2px;color:var(--mute);text-transform:uppercase}
+.dots:after{content:"";animation:dots 1.5s steps(4) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.quote{margin-top:26px;font-size:13px;color:#7d7564;letter-spacing:1px}
+.hero{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:end;margin-bottom:6px}
+.hero img{width:250px;display:block;margin-bottom:-22px;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.seat{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-bottom:1px solid #3a3426;padding-bottom:20px;margin-bottom:6px}
+.seat img{width:150px;height:170px;object-fit:cover;object-position:50% 10%;border-radius:8px;border:1px solid var(--gold);box-shadow:0 0 26px rgba(233,199,102,.22)}
+.seat .t1{font-family:Cinzel,serif;letter-spacing:3px;color:var(--gold2);font-size:20px}
+.seat .t2{font-family:"Playfair Display",serif;font-style:italic;color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:180px;margin:0 auto -14px}.seat{grid-template-columns:96px 1fr}.seat img{width:96px;height:110px}}
+.desk{position:relative;width:150px;height:150px;margin:18px auto 0}
+.desk img{width:150px;height:150px;object-fit:cover;object-position:50% 12%;border-radius:50%;border:2px solid var(--gold);animation:bob 2.4s ease-in-out infinite;position:relative;z-index:2}
+.desk:before,.desk:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(233,199,102,.55);animation:ring 2s ease-out infinite;z-index:1}
+.desk:after{animation-delay:1s}
+.desk .shine{position:absolute;inset:0;border-radius:50%;z-index:3;overflow:hidden;pointer-events:none}
+.desk .shine:before{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,240,190,.35),transparent);transform:rotate(20deg);animation:shine 2.2s ease-in-out infinite}
+.float{position:absolute;font-family:Cinzel,serif;color:var(--gold2);font-size:13px;opacity:0;z-index:4;animation:floatup 2.6s ease-out forwards;white-space:nowrap;text-shadow:0 0 10px rgba(233,199,102,.5)}
+.ticker{font-family:Cinzel,serif;color:var(--gold2);font-size:15px;letter-spacing:2px;margin-top:12px;min-height:1.3em}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+@keyframes floatup{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{background:#141416;border:1px solid #4a4231;color:#e6dcc4;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;width:auto;margin:0;letter-spacing:0;font-family:"DM Sans",sans-serif;font-weight:500}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chiplabel{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin:22px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="plate">FISCAL AI</div><div class="seal">24/7 · 365</div></header>
+
+  <div class="hero" id="hero"><div>
+  <h1 id="title"><span id="tt"></span><span class="cursor">&nbsp;</span></h1>
+  <p class="lede">Take a seat at the table. Upload your completed 13-Week Cash Flow workbook and allow Steward a moment to review your numbers.</p>
+  </div><img src="steward-welcome.webp" alt="Steward, the AI CFO behind FiscalAI, welcoming you to the Boardroom"></div>
+
+  <section id="entry" class="card">
+    <div class="steps">
+      <div class="step"><b>01 · CODE</b><span>Your Etsy order number opens your session.</span></div>
+      <div class="step"><b>02 · UPLOAD</b><span>Share your completed 13-Week Forecast workbook.</span></div>
+      <div class="step"><b>03 · BRIEF</b><span>Steward delivers your brief, then takes your questions.</span></div>
+    </div>
+
+    <label for="code">Etsy order number</label>
+    <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3412345678">
+
+    <label>Completed workbook</label>
+    <div class="drop" id="drop">Click to choose your .xlsx file<br><small>FiscalAI 13-Week Variable Income Forecast</small></div>
+    <input id="file" type="file" accept=".xlsx,.xls" hidden>
+
+    <div class="check"><input id="ok" type="checkbox"><span>My workbook contains figures only. I have not entered bank or card account numbers, Social Security numbers or passwords.</span></div>
+
+    <button id="go" disabled>ENTER THE BOARDROOM</button>
+    <div class="err" id="err"></div>
+    <p class="note">One Boardroom session per order: your full brief, then one hour at the table to ask Steward anything about your forecast. Steward provides planning analysis, not tax, legal or investment advice.</p>
+  </section>
+
+  <section id="review" class="card">
+    <div class="label">STEWARD IS REVIEWING YOUR FORECAST</div>
+    <div class="desk" id="desk"><img src="steward-desk.webp" alt="Steward at work"><div class="shine"></div></div>
+    <div class="ticker" id="ticker"></div>
+    <div class="bars" id="bars"></div>
+    <div class="wk" id="wk"></div>
+    <div class="status" id="status"><span id="stxt">Opening your workbook</span><span class="dots"></span></div>
+    <div class="notes">
+      <div class="note2" id="n1"><b id="v1">—</b><span>Opening cash</span></div>
+      <div class="note2" id="n2"><b id="v2">—</b><span>Lean weeks found</span></div>
+      <div class="note2" id="n3"><b id="v3">—</b><span>Lowest point</span></div>
+    </div>
+  </section>
+
+  <section id="table" class="card">
+    <div class="seat"><img src="steward-desk.webp" alt="Steward at the Boardroom table"><div><div class="t1">YOUR BOARDROOM BRIEF</div><div class="t2">Prepared by Steward for your 13-Week Cash Flow Forecast</div></div></div>
+    <div class="who">STEWARD</div>
+    <div class="brief" id="brief"></div>
+    <div id="thread"></div>
+    <div id="askbox" style="display:none">
+      <div class="chiplabel">Ask Steward</div>
+      <div class="chips" id="chips"></div>
+      <label for="question">Or type your own question</label>
+      <textarea id="question" rows="3" placeholder="Ask Steward about a week, a figure or a decision…"></textarea>
+      <button id="ask">ASK STEWARD</button>
+      <div class="left" id="left"></div>
+      <div class="err" id="err2"></div>
+    </div>
+  </section>
+
+  <footer>HINDSIGHT · INSIGHT · FORESIGHT · WEALTH<small>© FiscalAI · fiscalai.org · Your workbook is used only to prepare your session.</small></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let wbText="", code="", fc={};
+
+// Typed title
+(function(){const t="WELCOME TO THE BOARDROOM";let i=0;const el=$("tt");
+ (function step(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,70)})();})();
+
+const ready=()=>{$("go").disabled=!($("code").value.replace(/\D/g,"").length>=9&&wbText&&$("ok").checked)};
+["code","ok"].forEach(id=>$(id).addEventListener("input",ready));
+$("ok").addEventListener("change",ready);
+$("drop").onclick=()=>$("file").click();
+
+const KEEP=["Settings","Income Log","Expense Log","13-Week Forecast"];
+$("file").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  $("err").textContent="";
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+    const names=wb.SheetNames.filter(n=>KEEP.some(k=>n.trim().toLowerCase()===k.toLowerCase()));
+    if(names.length<2) throw new Error("not ours");
+    fc={};
+    const fname=names.find(n=>/13-week forecast/i.test(n));
+    if(fname){XLSX.utils.sheet_to_json(wb.Sheets[fname],{header:1,raw:false,defval:""}).forEach(r=>{const k=String(r[0]||"").trim().toLowerCase();if(k)fc[k]=r.slice(1)});}
+    wbText=names.map(n=>{
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""})
+        .map(r=>r.map(c=>String(c).trim()).filter(Boolean).join(" | ")).filter(Boolean);
+      return `### ${n}\n`+rows.join("\n");
+    }).join("\n\n");
+    $("drop").classList.add("ok"); $("drop").innerHTML=`✓ ${f.name}<br><small>Ready for Steward</small>`;
+  }catch(err){wbText="";$("drop").classList.remove("ok");$("err").textContent="Please upload your completed FiscalAI 13-Week Variable Income Forecast (.xlsx).";}
+  ready();
+};
+
+function md(s){
+  const esc=s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const lines=esc.split("\n");let out="",list=null;
+  const inline=t=>t.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){
+    let m;
+    if(m=l.match(/^#{1,3}\s+(.*)/)){close();out+=`<h2>${inline(m[1])}</h2>`}
+    else if(m=l.match(/^\s*[-•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${inline(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${inline(m[1])}</li>`}
+    else if(l.trim()){close();out+=`<p>${inline(l)}</p>`}
+  }
+  close();return out;
+}
+
+async function typeInto(el,text){
+  const html=md(text); el.innerHTML="";
+  const tmp=document.createElement("div"); tmp.innerHTML=html;
+  for(const node of Array.from(tmp.childNodes)){
+    const clone=node.cloneNode(true); const full=clone.innerHTML; clone.innerHTML=""; el.appendChild(clone);
+    // reveal block by block, fast
+    for(let i=0;i<=full.length;i+=6){clone.innerHTML=full.slice(0,i).replace(/<[^>]*$/,"");await new Promise(r=>setTimeout(r,8))}
+    clone.innerHTML=full;
+  }
+}
+
+
+const num=v=>{const s=String(v).replace(/[$,\s]/g,"");if(s==="-"||s==="")return 0;const n=parseFloat(s.replace(/[()]/g,""));return isNaN(n)?null:(/\(/.test(String(v))?-n:n)};
+const money=n=>(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString();
+let reviewTimers=[];
+function startReview(){
+  document.querySelector("#hero img").style.display="none";
+  $("entry").style.display="none";$("review").style.display="block";window.scrollTo({top:0,behavior:"smooth"});
+  const end=(fc["ending cash"]||[]).slice(0,13).map(num).filter(v=>v!==null);
+  const season=(fc["season"]||[]).slice(0,13);
+  const weeks=(fc["week starting"]||[]).slice(0,13);
+  const open=num((fc["opening cash"]||[])[0]);
+  const max=Math.max(1,...end.map(Math.abs));
+  $("bars").innerHTML=end.map((v,i)=>`<div class="bar ${/famine/i.test(season[i]||"")?"famine":""}" data-h="${Math.max(4,Math.abs(v)/max*100)}"></div>`).join("");
+  $("wk").innerHTML=end.map((v,i)=>`<span>${weeks[i]?String(weeks[i]).split(" ").slice(0,2).join(" "):"Wk "+(i+1)}</span>`).join("");
+  const bars=[...document.querySelectorAll(".bar")];
+  bars.forEach((b,i)=>reviewTimers.push(setTimeout(()=>b.style.height=b.dataset.h+"%",500+i*420)));
+  const famine=season.filter(s=>/famine/i.test(s)).length;
+  const low=end.length?Math.min(...end):null; const lowWk=end.indexOf(low);
+  const steps=[
+    [0,"Opening your workbook"],
+    [1800,"Reading your settings and cash buffer"],
+    [3600,"Mapping thirteen weeks of cash"],
+    [5600,"Marking every lean week"],
+    [7600,"Looking for your biggest opportunity"],
+    [9600,"Preparing your recommendations"],
+    [11400,"Drafting your Boardroom brief"],
+    [18000,"Polishing the final details"]];
+  steps.forEach(([ms,txt])=>reviewTimers.push(setTimeout(()=>{$("stxt").textContent=txt},ms)));
+  reviewTimers.push(setTimeout(()=>{$("v1").textContent=open!==null&&!isNaN(open)?money(open):"—";$("n1").classList.add("on")},2400));
+  reviewTimers.push(setTimeout(()=>{$("v2").textContent=season.length?famine:"—";$("n2").classList.add("on")},6000));
+  reviewTimers.push(setTimeout(()=>{$("v3").textContent=low!==null?money(low)+(lowWk>=0?" · Wk "+(lowWk+1):""):"—";$("n3").classList.add("on")},8600));
+  const vals=end.length?end:[8500,7200,9100,6400,5300];
+  let ti=0;reviewTimers.push(setInterval(()=>{$("ticker").textContent=`WK ${ti%vals.length+1}  ·  ${money(vals[ti%vals.length])}`;ti++},260));
+  reviewTimers.push(setInterval(()=>{const f=document.createElement("div");f.className="float";
+    const v=vals[Math.floor(Math.random()*vals.length)];f.textContent=["+","−","Σ","%",""][Math.floor(Math.random()*5)]+money(v).replace("-","");
+    f.style.left=(Math.random()*170-10)+"px";f.style.top=(90+Math.random()*50)+"px";$("desk").appendChild(f);setTimeout(()=>f.remove(),2700)},420));
+  let k=0;const scan=setInterval(()=>{bars.forEach(b=>b.classList.remove("scan"));if(bars.length)bars[k++%bars.length].classList.add("scan")},350);
+  reviewTimers.push(scan);
+}
+function endReview(){reviewTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});reviewTimers=[];$("review").style.display="none"}
+
+async function call(payload){
+  const r=await fetch("/api/boardroom",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>({error:"Something went wrong. Please try again."}));
+  if(!r.ok) throw new Error(d.error||"Please try again.");
+  return d;
+}
+
+
+const SUGGEST=["Which week is my biggest risk, and why?","What happens if my largest payment arrives two weeks late?","How much new income do I need to stay above my cash buffer?","Can I pay myself my full target every month this quarter?","Can I afford a new $1,000 monthly expense?","Is my cash buffer set at the right level?","Where am I most dependent on one client?","What is the one thing I should do this week?"];
+function renderChips(){const used=new Set([...document.querySelectorAll("#thread .q")].map(e=>e.textContent));
+  $("chips").innerHTML="";SUGGEST.filter(s=>!used.has(s)).slice(0,6).forEach(s=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=s;
+  b.onclick=()=>{if($("ask").disabled)return;$("question").value=s;$("ask").click()};$("chips").appendChild(b)});}
+let timer;
+function setLeft(expiresAt,open){
+  $("askbox").style.display="block";
+  const tick=()=>{const m=Math.max(0,Math.round((expiresAt-Date.now())/60000));const live=open&&m>0;
+    $("left").textContent=live?`Session open · about ${m>=60?Math.floor(m/60)+" hr "+(m%60)+" min":m+" min"} remaining`:"Your Boardroom session is complete. Thank you for taking your seat at the table.";
+    $("question").style.display=$("ask").style.display=live?"":"none";
+    $("chips").style.display=$("chips").previousElementSibling.style.display=live?"":"none"; if(!live)clearInterval(timer)};
+  renderChips();
+  clearInterval(timer); tick(); timer=setInterval(tick,30000);
+}
+function addTurn(q,a){const qd=document.createElement("div");qd.className="q";qd.textContent=q;$("thread").appendChild(qd);
+  const w=document.createElement("div");w.className="who";w.textContent="STEWARD";$("thread").appendChild(w);
+  const ad=document.createElement("div");ad.className="brief";ad.innerHTML=md(a);$("thread").appendChild(ad);}
+
+$("go").onclick=async()=>{
+  code=$("code").value.replace(/\D/g,""); $("go").disabled=true; $("err").textContent="";
+  startReview();
+  try{
+    const [d]=await Promise.all([call({mode:"brief",code,workbook:wbText}),new Promise(r=>setTimeout(r,12500))]);
+    endReview(); $("table").style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(d.resumed){$("brief").innerHTML=md(d.brief);(d.history||[]).forEach(h=>addTurn(h.q,h.a));}else{await typeInto($("brief"),d.brief);}
+    setLeft(d.expiresAt,d.open);
+  }catch(e){endReview();document.querySelector("#hero img").style.display="";$("entry").style.display="block";$("err").textContent=e.message;ready()}
+};
+
+$("ask").onclick=async()=>{
+  const q=$("question").value.trim(); if(!q) return;
+  $("ask").disabled=true; $("err2").textContent="";
+  const qd=document.createElement("div"); qd.className="q"; qd.textContent=q; $("thread").appendChild(qd);
+  const who=document.createElement("div"); who.className="who"; who.textContent="STEWARD"; $("thread").appendChild(who);
+  const a=document.createElement("div"); a.className="brief"; a.innerHTML='<p class="thinking">Steward is considering your question…</p>'; $("thread").appendChild(a);
+  $("question").value="";
+  try{const d=await call({mode:"ask",code,question:q}); await typeInto(a,d.answer); setLeft(d.expiresAt,d.open);}
+  catch(e){a.remove();who.remove();$("err2").textContent=e.message}
+  $("ask").disabled=false;
+};
+</script>
+</body>
+</html>

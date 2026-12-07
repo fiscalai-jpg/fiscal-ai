@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="p:domain_verify" content="60885b2193410a2b295fef8e28f7e1f2"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiscalAI | Financial Intelligence for Small Business Owners</title>
+<meta name="description" content="Fortune 500 finance tools, rebuilt for small business owners. Cash flow forecasts, profit planners, an AI CFO named Steward, and free calculators. Founded by Sarah M. Gordon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--carbon:#141414;--card:#1C1C1C;--card2:#202020;--gold:#C9A84C;--gold-hi:#F0D060;--gold-lo:#9C7C2E;--champ:#F5E6C8;--muted:#C8B98A;--mist:#9A8A66;--rule:rgba(201,168,76,.25)}
+html{scroll-behavior:smooth}
+body{background:var(--carbon);color:var(--champ);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 6vw}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.plate{display:inline-block;font-family:'Cinzel',serif;font-weight:700;letter-spacing:.16em;font-size:15px;color:#2E230A;padding:8px 16px 7px;border-radius:4px;text-decoration:none;background:linear-gradient(100deg,#8E6F25 0%,#E9CB77 28%,#B8932F 52%,#F2DC93 74%,#9C7C2E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.5)}
+.plate sup{font-size:.62em;letter-spacing:.06em;margin-left:2px}
+.links{display:flex;gap:28px;list-style:none}
+.links a{text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.links a:hover{color:var(--gold)}
+@media(max-width:860px){.links{display:none}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border-radius:3px;color:#141414;background:linear-gradient(100deg,#B8932F,#EBCB74 45%,#C9A84C);border:0;transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-lo)}
+.btn.sm{padding:11px 18px;font-size:.72rem}
+/* hero */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 20% 30%,rgba(201,168,76,.10),transparent 70%),radial-gradient(ellipse 40% 40% at 90% 90%,rgba(201,168,76,.06),transparent 60%);pointer-events:none}
+.eyebrow{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.05;margin:22px 0 22px;max-width:900px}
+.hero h1 i{font-weight:400;color:var(--gold)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:720px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.creds{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card)}
+.creds .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:22px 6vw;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+/* sections */
+section{padding:88px 0;position:relative}
+section+section::before,.creds+section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1000px,84vw);height:1px;background:linear-gradient(90deg,transparent,#C9A84C 18%,#F0D060 50%,#C9A84C 82%,transparent);opacity:.75}
+.creds+section::before{display:none}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:14px 0 14px}
+.sec-head h2 i{font-weight:400;color:var(--gold)}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:30px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.45rem;line-height:1.25}
+.q{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-hi);font-size:1.08rem}
+.card p{color:var(--muted);font-size:.98rem}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:6px}
+.price{font-family:'Cinzel',serif;color:var(--gold);font-size:1.15rem}
+.price small{font-family:'DM Sans',sans-serif;font-size:.75rem;color:var(--mist);margin-left:6px}
+.free{background:linear-gradient(180deg,#1A1813,#141414)}
+.thumb{width:100%;height:auto;aspect-ratio:1/1;flex:none;object-fit:cover;border-radius:4px;border:1px solid var(--rule)}
+.qtrs{flex:none;aspect-ratio:1/1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--rule);border-radius:4px;background:radial-gradient(circle at 30% 20%,rgba(201,168,76,.12),transparent 70%)}
+.qtrs div{border:1px solid var(--gold-lo);border-radius:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#171512}
+.qtrs b{font-family:"Cinzel",serif;color:var(--gold);font-size:1.3rem}.qtrs span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}.qtrs em{font-style:normal;font-size:.8rem;color:var(--champ)}
+.hl{list-style:none;display:grid;gap:9px;margin:4px 0 6px;flex:1;align-content:start}
+.hl li{position:relative;padding-left:22px;color:var(--muted);font-size:.95rem;line-height:1.5}
+.hl li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#F0D060,#B8913A)}
+.hl li b{color:var(--champ);font-weight:500}
+.intro{color:var(--champ)!important;flex:none!important}
+.q.big{font-size:1.35rem;margin:6px 0 2px}
+/* steward feature */
+.feature{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+#steward .feature > div:last-child{padding-top:14px}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+.portrait{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--gold-lo);box-shadow:0 40px 90px -40px rgba(201,168,76,.45)}
+.portrait img{display:block;width:100%;height:auto}
+.bullets{list-style:none;display:grid;gap:14px;margin:26px 0 30px}
+.bullets li{display:flex;gap:14px;align-items:flex-start;color:var(--muted)}
+.bullets b{color:var(--champ);font-weight:500}
+.n{flex:none;width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:.8rem;color:#141414;background:linear-gradient(180deg,#FFF3C4,#F0D060 45%,#D4AF4F)}
+.meet{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--gold);text-align:center;margin-bottom:18px;text-shadow:0 0 30px rgba(201,168,76,.3)}
+.bubble{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--champ);border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin:8px 0 0}
+/* founder */
+.founder{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}
+.founder .portrait{margin-top:40px;position:sticky;top:100px}
+.founder .portrait{max-width:340px;justify-self:center}
+@media(max-width:860px){.founder{grid-template-columns:1fr}}
+.founder p{color:var(--muted);margin-bottom:16px}
+.founder p b{color:var(--champ);font-weight:500}
+.sign{font-family:'Playfair Display',serif;font-style:italic;font-size:2rem;color:var(--gold);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;background:var(--card)}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);line-height:1.1}
+.stat span{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+/* cta + footer */
+.cta{text-align:center;border-top:1px solid var(--rule);background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(201,168,76,.10),transparent 70%)}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:16px auto 16px;max-width:820px}
+.cta h2 i{font-weight:400;color:var(--gold)}
+.cta p{color:var(--muted);max-width:640px;margin:0 auto 30px}
+footer{border-top:1px solid var(--rule);padding:44px 0;font-size:.85rem;color:var(--mist)}
+footer .wrap{display:grid;gap:16px}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px 26px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="plate" href="/" aria-label="FiscalAI home">FISCAL<sup>AI</sup></a>
+    <ul class="links">
+      <li><a href="#steward">Steward</a></li>
+      <li><a href="#free">Free Tools</a></li>
+      <li><a href="#lia">LIA</a></li>
+      <li><a href="#shop-owners">Shop Owners</a></li>
+      <li><a href="#founder">Founder</a></li>
+    </ul>
+    <a class="btn sm" href="/steward">Meet Steward</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">FiscalAI · Financial Intelligence. Evolved.</div>
+    <h1>The insight of an entire finance team, <i>in your corner.</i></h1>
+    <p class="lead">Fortune 500 finance discipline, rebuilt for small business owners, freelancers and shop owners. Forecast your cash, pay yourself steadily, price for profit, and get CFO-level guidance from Steward, your AI CFO.</p>
+    <div class="row">
+      <a class="btn" href="#steward">Meet Steward, your AI CFO</a>
+      <a class="btn ghost" href="#free">Start with a free tool</a>
+    </div>
+  </div>
+</header>
+
+<div class="creds" aria-label="Credentials">
+  <div class="wrap">
+    <span>10+ years Fortune 500 finance</span><span>Mastercard</span><span>Ameriprise Financial</span><span>$49M portfolio controlled</span><span>B.S. Finance · M.S. AI in progress</span>
+  </div>
+</div>
+
+<section id="steward" class="free">
+  <div class="wrap feature">
+    <div><h2 class="meet">Meet Steward</h2><div class="portrait"><img src="img/steward.jpg" alt="Steward, the FiscalAI AI CFO, in a charcoal suit with a gold tie" width="800" height="1200" loading="lazy"></div></div>
+    <div>
+      <div class="eyebrow">Welcome to the Boardroom</div>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>Your AI CFO. <i>Without the overhead.</i></h2>
+        <p>Steward carries the knowledge of an entire finance department. He reads your numbers the way a seasoned CFO would and briefs you personally.</p>
+      </div>
+      <p class="q big">Ready to hire your own Steward?</p>
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>A full CFO briefing on your business.</b> Where you stand, what drove your results, and the weeks to watch.</span></li>
+        <li><span class="n">02</span><span><b>Your next 13 weeks, forecast.</b> Best, expected and worst cases, with risks flagged while there is time to act.</span></li>
+        <li><span class="n">03</span><span><b>Clear feedback and next moves.</b> Plain-English financial analysis and prioritized actions to protect cash and grow profit.</span></li>
+        <li><span class="n">04</span><span><b>Your questions, answered.</b> Pricing, hiring, paying yourself. Between briefings, ask him anything.</span></li>
+        <li><span class="n">05</span><span><b>LIA included.</b> Your books stay audit-ready underneath every briefing.</span></li>
+      </ul>
+      <p class="bubble">“Welcome to the Boardroom. Let’s look at your next thirteen weeks together.”</p>
+      <div class="row" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+        <a class="btn" href="/steward">Meet Steward</a>
+        <a class="btn ghost" href="/faisteward">Enter the Boardroom</a>
+      </div>
+      <p style="color:var(--mist);font-size:.85rem;margin-top:14px">Have a 13-Week Cash Flow Forecast? Your Etsy order number opens your Boardroom session.</p>
+    </div>
+  </div>
+</section>
+
+<section id="free">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Free for every business</div>
+      <h2>Answers in a minute. <i>On the house.</i></h2>
+      <p>Two free tools built from the same models I used inside Fortune 500 finance teams. No sign-up, and nothing you type leaves the page.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="tag">Free calculator</div>
+        <h3>What Can I Pay Myself?</h3>
+        <p class="q">What paycheck can your business support every month, slow months included?</p>
+        <p class="intro">Five numbers, about a minute, and the answer is yours.</p>
+        <ul class="hl"><li><b>Your safe monthly paycheck</b>, steady through slow months</li><li><b>Your stretch amount</b> for strong months</li><li><b>How many months of pay</b> your cash reserve already covers</li><li><b>What a holiday sale costs your paycheck</b> before you set the discount</li><li>Tax set-aside and a one-month cost cushion built in</li><li>Free, no sign-up, and nothing you type leaves the page</li></ul>
+        <div class="foot"><span class="price">Free</span><a class="btn sm" href="/shopify">Find my paycheck</a></div>
+      </article>
+      <article class="card">
+        <div class="tag">Free audit</div>
+        <h3>Income Variability Audit</h3>
+        <p class="q">How steady is your income, really?</p>
+        <p class="intro">Enter your last twelve months of income and see your full picture in seconds.</p>
+        <ul class="hl"><li><b>Your Income Stability Score</b>: Steady, Variable or Feast &amp; Famine</li><li><b>Your strongest and leanest months</b> and your true monthly average</li><li><b>The steady paycheck your business supports</b> after costs and tax reserve</li><li><b>The cash buffer</b> that keeps that paycheck on schedule every season</li><li>Free, no sign-up, and nothing you type leaves the page</li></ul>
+        <div class="foot"><span class="price">Free</span><a class="btn sm" href="https://fiscalaudit.netlify.app" target="_blank" rel="noopener">Run my audit</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="lia" class="free">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">LIA · Ledger Integrity Agent · Software</div>
+      <h2>Books ready for your CPA, <i>every day of the year.</i></h2>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="tag">LIA · Monthly</div>
+        <h3>LIA</h3>
+        <p class="q">What if your books were audit-ready every day of the year?</p>
+        <p class="intro">Upload receipts as you spend. LIA does the rest, all year long.</p>
+        <ul class="hl"><li><b>Matches every receipt</b> to its bank transaction</li><li><b>Sorts every transaction</b> into tax categories</li><li><b>Captures the deductions</b> your receipts support</li><li><b>Flags recurring charges</b> so nothing slips by</li><li><b>Reconciles your ledger</b> to your bank statement</li><li><b>Reminds you of missing receipts</b> before deadlines arrive</li><li>A documented trail for every expense and a <b>CPA-ready report</b> that saves your accountant hours</li></ul>
+        <div class="foot"><span class="price">$47<small>/ month</small></span><a class="btn sm" href="/lia">Explore LIA</a></div>
+      </article>
+      <article class="card">
+        <div class="tag">Why it matters</div>
+        <h3>Tax season, without the scramble</h3>
+        <p class="q">What would you do with the hours you spend chasing receipts?</p>
+        <ul class="hl"><li><b>Every expense documented</b> the day it happens</li><li><b>Deductions captured</b> as you spend, not remembered in April</li><li><b>Your CPA starts from a clean, categorized export</b></li><li><b>Peace of mind</b> if anyone ever asks for proof</li><li>Steward reads LIA’s books to brief you like a CFO</li></ul>
+        <div class="foot"><span class="price">Included with Steward</span><a class="btn sm ghost" href="/steward">Meet Steward</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="shop-owners">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">For Etsy &amp; Shopify shop owners</div>
+      <h2>Fiscal financials for <i>e-commerce shop owners.</i></h2>
+      <p>Workbooks for Excel and Google Sheets. Instant download, ready the moment you open them.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <img class="thumb" src="img/cf.jpg" alt="13-Week Cash Flow Forecast workbook cover" width="700" height="700" loading="lazy">
+        <div class="tag">Workbook · Includes a Boardroom session</div>
+        <h3>13-Week Cash Flow Forecast</h3>
+        <p class="q">Want to see your lean weeks before they arrive?</p>
+        <p class="intro">Log your income and bills once, with dates. The workbook does the rest.</p>
+        <ul class="hl"><li><b>13 weeks of cash in, cash out and ending balance</b>, week by week</li><li><b>Every week marked</b> Feast, Steady or Famine</li><li><b>A steady owner paycheck</b>, funded first</li><li><b>Taxes set aside</b> from every dollar you receive</li><li><b>A safety buffer</b> so owner pay only comes from cash above it</li><li><b>Rolls forward to the current week</b> automatically</li><li><b>One hour in the Boardroom with Steward</b>, who briefs you on your forecast and answers your questions</li><li>Excel &amp; Google Sheets · 8 tabs · instant download</li></ul>
+        <div class="foot"><span class="price">$29</span><a class="btn sm" href="https://www.etsy.com/listing/4619459837" target="_blank" rel="noopener">Get it on Etsy</a></div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/bf.jpg" alt="Black Friday Profit Optimizer workbook cover" width="700" height="700" loading="lazy">
+        <div class="tag">Workbook · Etsy &amp; Shopify</div>
+        <h3>Black Friday Profit Optimizer</h3>
+        <p class="q">How deep can your Black Friday sale go and still pay you?</p>
+        <p class="intro">Paste in your product export and your whole catalog fills in.</p>
+        <ul class="hl"><li><b>Your max discount for every product</b> that still makes you money</li><li><b>Every fee counted</b>: Etsy or Shopify fees, shipping, returns and ad cost</li><li><b>Your break-even ad return</b> at each discount level</li><li><b>The best offer, ranked</b>: % off, spend &amp; save, or free shipping</li><li><b>A bundle builder</b> that pairs your products for bigger carts</li><li><b>A January cash plan</b> so restocks and ad spend are funded before you spend</li><li>Excel &amp; Google Sheets · instant download</li></ul>
+        <div class="foot"><span class="price">$29</span><a class="btn sm" href="https://www.etsy.com/listing/4619087182" target="_blank" rel="noopener">Get it on Etsy</a></div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="img/tax.jpg" alt="Tax Reserve Tracker workbook cover" width="700" height="700" loading="lazy">
+        <div class="tag">Tracker · Quarterly taxes</div>
+        <h3>Tax Reserve Tracker</h3>
+        <p class="q">What if tax day arrived fully funded?</p>
+        <p class="intro">Log each payment as it arrives and enter your rate once.</p>
+        <ul class="hl"><li><b>Calculates what to set aside</b> from every payment</li><li><b>Builds your reserve every week</b>, not the week taxes are due</li><li><b>Measures your reserve</b> against each quarterly estimated payment</li><li><b>Shows a shortfall early</b>, while there is time to close it</li><li>A planning tool for setting money aside; confirm your rate with your tax professional</li><li>Excel &amp; Google Sheets · instant download</li></ul>
+        <div class="foot"><span class="price">$29</span><a class="btn sm" href="https://buy.stripe.com/fZudRaa0r1rOeKfdAn8N200">Get it</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="work" class="free">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Work with Sarah directly</div>
+      <h2>Senior finance expertise, <i>fully async.</i></h2>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="tag">Fractional CFO · Ongoing or by project</div>
+        <h3>Fractional CFO &amp; Financial Modeling</h3>
+        <p class="q">Need senior finance expertise on a specific decision?</p>
+        <p class="intro">Ten years of Fortune 500 finance, delivered in writing with no meetings to schedule.</p>
+        <ul class="hl"><li><b>Budgets and variance analysis</b> that show what moved and why</li><li><b>Cash flow plans</b> built around your real income pattern</li><li><b>Three-statement models</b> and valuations</li><li><b>Investor-ready financial packages</b></li><li>Decision support for pricing, hiring and growth</li></ul>
+        <div class="foot"><span class="price">By inquiry</span><a class="btn sm ghost" href="mailto:mentor@fiscalai.org?subject=Fractional%20CFO%20inquiry">Email Sarah</a></div>
+      </article>
+      <article class="card">
+        <div class="tag">Mentorship · For finance students</div>
+        <h3>Finance Mentorship Program</h3>
+        <p class="q">Ready to graduate with real finance work in hand?</p>
+        <p class="intro">A six-module program built on real deliverables.</p>
+        <ul class="hl"><li><b>Financial modeling</b>, start to finish</li><li><b>Valuation</b> the way analysts actually do it</li><li><b>Advanced Excel</b> for finance roles</li><li><b>Work samples</b> to show employers</li><li>FiscalAI on your résumé</li></ul>
+        <div class="foot"><span class="price">By inquiry</span><a class="btn sm ghost" href="mailto:mentor@fiscalai.org?subject=Mentorship%20program">Email Sarah</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="wrap founder">
+    <div class="portrait"><img src="img/sarah.jpg" alt="Sarah M. Gordon, founder of FiscalAI" width="900" height="900" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">A note from the founder</div>
+      <div class="sec-head" style="margin-bottom:22px"><h2>Built by a finance practitioner, <i>for the global titans of tomorrow.</i></h2></div>
+      <p>I spent a decade inside the boardrooms of global titans Mastercard and Ameriprise Financial, translating complex financial data into the executive narratives that drive corporate performance.</p>
+      <p>Independent founders deserve that same visibility. Without it, the numbers can look strong on the surface while margins, cash timing, and risk stay out of view. I call it <b>surface-level solvency</b>.</p>
+      <p>That is why I built FiscalAI as a complete suite. LIA keeps your books audit-ready every day of the year. Steward reads them the way a CFO would and tells you what comes next. The downloads put proven financial frameworks in your hands the same afternoon, and when your business calls for a seasoned analyst, you can work with me directly. Wherever your business stands today, there is a place to begin and a clear path to financial confidence.</p>
+      <p>At the center of it all is Steward. He gives founders the full depth of a finance department before they’re ready to hire one: analyzing historical performance, reading current cash position, and modeling forecasts across best- and worst-case scenarios. The result is margin clarity, early sight of risk, and numbers you can count on to make confident decisions.</p>
+      <p>My commitment is simple: bring the clarity, stability, and control of Fortune 500 finance to the global titans of tomorrow.</p>
+      <p class="bubble" style="margin:22px 0 4px">Welcome to your boardroom.</p>
+      <div class="sign">Sarah M. Gordon</div>
+      <div class="stats">
+        <div class="stat"><b>10+ yrs</b><span>Corporate finance &amp; FP&amp;A</span></div>
+        <div class="stat"><b>$49M</b><span>Portfolio controlled</span></div>
+        <div class="stat"><b>B.S.</b><span>Finance · M.S. AI in progress</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow">24/7 &amp; 365</div>
+    <h2>Financial intelligence.<br><i>Hindsight. Foresight. Insight. Wealth.</i></h2>
+    <p>Start with a free tool today, or take a seat in the Boardroom with Steward.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="#free">Start free</a>
+      <a class="btn ghost" href="/steward">Meet Steward</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="plate" href="/" style="justify-self:start">FISCAL<sup>AI</sup></a>
+    <div class="fl">
+      <a href="/steward">Steward</a><a href="/faisteward">The Boardroom</a><a href="/lia">LIA</a><a href="/shopify">Free paycheck calculator</a><a href="https://fiscalaudit.netlify.app" target="_blank" rel="noopener">Income Variability Audit</a>
+    </div>
+    <div class="fl">
+      <a href="mailto:mentor@fiscalai.org">mentor@fiscalai.org</a><a href="https://www.pinterest.com/FiscalAI" target="_blank" rel="noopener">Pinterest</a><a href="https://www.instagram.com/the.fiscal.mentor" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div>© 2026 FiscalAI · Sarah M. Gordon, Founder · Financial Intelligence. Evolved.</div>
+    <div>Planning tools and education for forward-looking finance. Not tax, legal or accounting advice.</div>
+  </div>
+</footer>
+
+</body>
+</html>
